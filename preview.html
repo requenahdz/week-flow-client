@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda Semanal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.16), transparent 32%),
+        radial-gradient(circle at top right, rgba(124, 58, 237, 0.14), transparent 30%),
+        linear-gradient(135deg, #eef2ff, #f8fafc 45%, #ecfeff);
+      color: #0f172a;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a 55%, #7c3aed);
+      color: white;
+      padding: 34px;
+      border-radius: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 22px 55px rgba(30, 58, 138, 0.28);
+    }
+
+    .hero small {
+      color: #c7d2fe;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin: 8px 0;
+    }
+
+    .hero p {
+      color: #e0e7ff;
+      line-height: 1.5;
+      max-width: 750px;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .summary-card {
+      color: white;
+      padding: 20px;
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    .summary-card small {
+      opacity: 0.82;
+      font-weight: 700;
+    }
+
+    .summary-card strong {
+      display: block;
+      font-size: 28px;
+      margin-top: 8px;
+    }
+
+    .blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .green { background: linear-gradient(135deg, #16a34a, #22c55e); }
+    .orange { background: linear-gradient(135deg, #f97316, #ea580c); }
+    .purple { background: linear-gradient(135deg, #7c3aed, #9333ea); }
+
+    .day-section {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    .day-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .day-title h2 {
+      font-size: 24px;
+    }
+
+    .tag {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    thead {
+      background: #0f172a;
+      color: white;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .activity {
+      font-weight: 700;
+    }
+
+    .time {
+      font-weight: 800;
+      color: #2563eb;
+    }
+
+    .duration {
+      font-weight: 800;
+      color: #16a34a;
+    }
+
+    .footer-note {
+      background: #0f172a;
+      color: white;
+      padding: 22px;
+      border-radius: 24px;
+      margin-top: 24px;
+      line-height: 1.5;
+    }
+
+    .footer-note strong {
+      color: #93c5fd;
+    }
+
+    @media (max-width: 800px) {
+      body {
+        padding: 14px;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .summary {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .day-title {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .summary {
+        grid-template-columns: 1fr;
+      }
+
+      th, td {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <small>📅 Control semanal de vida</small>
+      <h1>Agenda Semanal</h1>
+      <p>
+        Horario organizado para trabajo, comidas, home office, gym, estudio, maestría,
+        mandado, hogar y vida social.
+      </p>
+    </section>
+
+    <section class="summary">
+      <div class="summary-card blue">
+        <small>Trabajo</small>
+        <strong>Lun - Vie</strong>
+      </div>
+      <div class="summary-card green">
+        <small>Gym</small>
+        <strong>3 días</strong>
+      </div>
+      <div class="summary-card orange">
+        <small>Home Office</small>
+        <strong>Mar / Vie</strong>
+      </div>
+      <div class="summary-card purple">
+        <small>Maestría</small>
+        <strong>Sábado</strong>
+      </div>
+    </section>
+
+    <section class="day-section">
+      <div class="day-title">
+        <h2>📅 Lunes</h2>
+        <span class="tag">Oficina</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Actividad</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+            <th>Duración</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="activity">Desayuno</td><td class="time">06:30</td><td>07:00</td><td class="duration">30 min</td></tr>
+          <tr><td class="activity">Arreglarse</td><td class="time">07:00</td><td>07:30</td><td class="duration">30 min</td></tr>
+          <tr><td class="activity">Traslado </td><td class="time">07:30</td><td>08:30</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Trabajo</td><td class="time">08:30</td><td>13:30</td><td class="duration">5h</td></tr>
+          <tr><td class="activity">Comida</td><td class="time">01:30</td><td>14:30</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Trabajo</td><td class="time">2:30</td><td>6:00</td><td class="duration">3h 30m</td></tr>
+          <tr><td class="activity">Traslado regreso</td><td class="time">6:00</td><td>7:00</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Gym</td><td class="time">7:00</td><td>8:30</td><td class="duration">1h 30m</td></tr>
+          <tr><td class="activity">Cena</td><td class="time">8:30</td><td>9:30</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Planear</td><td class="time">9:30</td><td>10:00</td><td class="duration">30min</td></tr>
+          <tr><td class="activity">Bañarme</td><td class="time">10:00</td><td>10:30</td><td class="duration">30min</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="day-section">
+      <div class="day-title">
+        <h2>📅 Martes</h2>
+        <span class="tag">Home Office</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Actividad</th><th>Inicio</th><th>Fin</th><th>Duración</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="activity">Desayuno</td><td class="time">06:30</td><td>07:00</td><td class="duration">30 min</td></tr>
+          <tr><td class="activity">Negocio</td><td class="time">07:00</td><td>08:30</td><td class="duration">1h 30m</td></tr>
+          <tr><td class="activity">Trabajo</td><td class="time">08:30</td><td>13:00</td><td class="duration">4h 30m</td></tr>
+          <tr><td class="activity">Hacer comida + comer</td><td class="time">13:00</td><td>14:00</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Trabajo</td><td class="time">14:00</td><td>18:00</td><td class="duration">4h</td></tr>
+          <tr><td class="activity">Gym</td><td class="time">18:30</td><td>19:30</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Cena</td><td class="time">20:00</td><td>20:40</td><td class="duration">40 min</td></tr>
+          <tr><td class="activity">Estudio / inglés</td><td class="time">20:40</td><td>21:40</td><td class="duration">1h</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="day-section">
+      <div class="day-title">
+        <h2>📅 Miércoles</h2>
+        <span class="tag">Oficina</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Actividad</th><th>Inicio</th><th>Fin</th><th>Duración</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="activity">Desayuno</td><td class="time">06:45</td><td>07:15</td><td class="duration">30 min</td></tr>
+          <tr><td class="activity">Prepararte / salida</td><td class="time">07:15</td><td>07:30</td><td class="duration">15 min</td></tr>
+          <tr><td class="activity">Traslado + inglés</td><td class="time">07:30</td><td>08:30</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Trabajo</td><td class="time">08:30</td><td>13:30</td><td class="duration">5h</td></tr>
+          <tr><td class="activity">Comida</td><td class="time">13:30</td><td>14:30</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Trabajo</td><td class="time">14:30</td><td>18:00</td><td class="duration">3h 30m</td></tr>
+          <tr><td class="activity">Traslado regreso</td><td class="time">18:00</td><td>19:00</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Cena</td><td class="time">19:30</td><td>20:15</td><td class="duration">45 min</td></tr>
+          <tr><td class="activity">Gym</td><td class="time">20:15</td><td>21:15</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Descanso</td><td class="time">21:30</td><td>22:30</td><td class="duration">1h</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="day-section">
+      <div class="day-title">
+        <h2>📅 Jueves</h2>
+        <span class="tag">Oficina + Programación</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Actividad</th><th>Inicio</th><th>Fin</th><th>Duración</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="activity">Desayuno</td><td class="time">06:45</td><td>07:15</td><td class="duration">30 min</td></tr>
+          <tr><td class="activity">Prepararte / salida</td><td class="time">07:15</td><td>07:30</td><td class="duration">15 min</td></tr>
+          <tr><td class="activity">Traslado + inglés</td><td class="time">07:30</td><td>08:30</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Trabajo</td><td class="time">08:30</td><td>13:30</td><td class="duration">5h</td></tr>
+          <tr><td class="activity">Comida</td><td class="time">13:30</td><td>14:30</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Trabajo</td><td class="time">14:30</td><td>18:00</td><td class="duration">3h 30m</td></tr>
+          <tr><td class="activity">Traslado regreso</td><td class="time">18:00</td><td>19:00</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Cena</td><td class="time">19:30</td><td>20:10</td><td class="duration">40 min</td></tr>
+          <tr><td class="activity">Programación</td><td class="time">20:10</td><td>21:10</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Descanso</td><td class="time">21:10</td><td>22:30</td><td class="duration">1h 20m</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="day-section">
+      <div class="day-title">
+        <h2>📅 Viernes</h2>
+        <span class="tag">Home Office + Social</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Actividad</th><th>Inicio</th><th>Fin</th><th>Duración</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="activity">Desayuno</td><td class="time">06:45</td><td>07:15</td><td class="duration">30 min</td></tr>
+          <tr><td class="activity">Programación</td><td class="time">07:15</td><td>08:15</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Trabajo</td><td class="time">08:30</td><td>13:00</td><td class="duration">4h 30m</td></tr>
+          <tr><td class="activity">Hacer comida + comer</td><td class="time">13:00</td><td>14:00</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Trabajo</td><td class="time">14:00</td><td>18:00</td><td class="duration">4h</td></tr>
+          <tr><td class="activity">Cena</td><td class="time">18:30</td><td>19:15</td><td class="duration">45 min</td></tr>
+          <tr><td class="activity">Social</td><td class="time">20:00</td><td>23:00</td><td class="duration">3h</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="day-section">
+      <div class="day-title">
+        <h2>📅 Sábado</h2>
+        <span class="tag">Maestría + Súper</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Actividad</th><th>Inicio</th><th>Fin</th><th>Duración</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="activity">Desayuno</td><td class="time">07:00</td><td>07:40</td><td class="duration">40 min</td></tr>
+          <tr><td class="activity">Maestría</td><td class="time">08:00</td><td>15:00</td><td class="duration">7h</td></tr>
+          <tr><td class="activity">Comida</td><td class="time">15:00</td><td>16:00</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Súper / mandado</td><td class="time">16:30</td><td>18:00</td><td class="duration">1h 30m</td></tr>
+          <tr><td class="activity">Descanso</td><td class="time">18:30</td><td>19:30</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Social</td><td class="time">20:00</td><td>23:00</td><td class="duration">3h</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="day-section">
+      <div class="day-title">
+        <h2>📅 Domingo</h2>
+        <span class="tag">Reset semanal</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Actividad</th><th>Inicio</th><th>Fin</th><th>Duración</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="activity">Desayuno</td><td class="time">08:30</td><td>09:15</td><td class="duration">45 min</td></tr>
+          <tr><td class="activity">Limpieza</td><td class="time">09:30</td><td>11:00</td><td class="duration">1h 30m</td></tr>
+          <tr><td class="activity">Súper (opcional)</td><td class="time">11:00</td><td>12:00</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Comida</td><td class="time">13:30</td><td>14:30</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Estudio</td><td class="time">16:00</td><td>17:30</td><td class="duration">1h 30m</td></tr>
+          <tr><td class="activity">Planeación</td><td class="time">18:00</td><td>19:00</td><td class="duration">1h</td></tr>
+          <tr><td class="activity">Cena</td><td class="time">20:00</td><td>20:40</td><td class="duration">40 min</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="footer-note">
+      <p>
+        <strong>Regla principal:</strong> no necesitas cumplir perfecto cada horario.
+        Prioriza cumplir trabajo, comidas, gym y un bloque de avance importante por día.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
